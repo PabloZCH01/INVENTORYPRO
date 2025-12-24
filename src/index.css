@@ -1,0 +1,404 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #f8fafc;
+  --bg-secondary: #f1f5f9;
+  --bg-tertiary: #e2e8f0;
+  --bg-card: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --border-color: #e2e8f0;
+  --scrollbar-track: #f1f5f9;
+  --scrollbar-thumb: #6366f1;
+}
+
+.dark {
+  --bg-primary: #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-tertiary: #334155;
+  --bg-card: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --border-color: #334155;
+  --scrollbar-track: #1e293b;
+  --scrollbar-thumb: #4f46e5;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6366f1;
+}
+
+/* Theme-aware backgrounds */
+.bg-theme-primary {
+  background-color: var(--bg-primary);
+}
+
+.bg-theme-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.bg-theme-card {
+  background-color: var(--bg-card);
+}
+
+.text-theme-primary {
+  color: var(--text-primary);
+}
+
+.text-theme-secondary {
+  color: var(--text-secondary);
+}
+
+.border-theme {
+  border-color: var(--border-color);
+}
+
+/* Glass Effect */
+.glass {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-dark {
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Gradient Border */
+.gradient-border {
+  position: relative;
+  border-radius: 1rem;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6, #d946ef);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* Card Hover Effect */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(99, 102, 241, 0.2);
+}
+
+/* Button Styles */
+.btn-primary {
+  @apply bg-gradient-to-r from-primary-600 to-primary-500 text-white font-semibold py-2.5 px-5 rounded-xl 
+         hover:from-primary-500 hover:to-primary-400 transition-all duration-300 
+         shadow-lg hover:shadow-primary-500/25 active:scale-95;
+}
+
+.btn-secondary {
+  @apply font-semibold py-2.5 px-5 rounded-xl transition-all duration-300 active:scale-95;
+  background-color: var(--bg-tertiary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  border-color: rgba(99, 102, 241, 0.5);
+}
+
+.btn-success {
+  @apply bg-gradient-to-r from-emerald-600 to-emerald-500 text-white font-semibold py-2.5 px-5 rounded-xl 
+         hover:from-emerald-500 hover:to-emerald-400 transition-all duration-300 
+         shadow-lg hover:shadow-emerald-500/25 active:scale-95;
+}
+
+.btn-danger {
+  @apply bg-gradient-to-r from-red-600 to-red-500 text-white font-semibold py-2.5 px-5 rounded-xl 
+         hover:from-red-500 hover:to-red-400 transition-all duration-300 
+         shadow-lg hover:shadow-red-500/25 active:scale-95;
+}
+
+.btn-warning {
+  @apply bg-gradient-to-r from-amber-600 to-amber-500 text-white font-semibold py-2.5 px-5 rounded-xl 
+         hover:from-amber-500 hover:to-amber-400 transition-all duration-300 
+         shadow-lg hover:shadow-amber-500/25 active:scale-95;
+}
+
+/* Input Styles */
+.input-field {
+  @apply w-full rounded-xl px-4 py-3 focus:outline-none focus:border-primary-500 focus:ring-2 
+         focus:ring-primary-500/20 transition-all duration-300;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.input-field::placeholder {
+  color: var(--text-muted);
+}
+
+.select-field {
+  @apply w-full rounded-xl px-4 py-3 focus:outline-none focus:border-primary-500 focus:ring-2 
+         focus:ring-primary-500/20 transition-all duration-300 cursor-pointer;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+/* Sidebar Active Link */
+.sidebar-link {
+  @apply flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300;
+  color: var(--text-secondary);
+}
+
+.sidebar-link:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-tertiary);
+}
+
+.sidebar-link.active {
+  @apply bg-gradient-to-r from-primary-600/20 to-primary-500/10 
+         border-l-4 border-primary-500;
+  color: var(--text-primary);
+}
+
+/* Table Styles */
+.table-container {
+  @apply overflow-x-auto rounded-xl;
+  border: 1px solid var(--border-color);
+}
+
+.table-header {
+  @apply text-xs uppercase tracking-wider;
+  background-color: var(--bg-secondary);
+  color: var(--text-muted);
+}
+
+.table-row {
+  @apply transition-colors duration-200;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.table-row:hover {
+  background-color: var(--bg-tertiary);
+}
+
+/* Badge Styles */
+.badge {
+  @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+}
+
+.badge-success {
+  @apply bg-emerald-500/20 text-emerald-400 border border-emerald-500/30;
+}
+
+.badge-warning {
+  @apply bg-amber-500/20 text-amber-400 border border-amber-500/30;
+}
+
+.badge-danger {
+  @apply bg-red-500/20 text-red-400 border border-red-500/30;
+}
+
+.badge-info {
+  @apply bg-blue-500/20 text-blue-400 border border-blue-500/30;
+}
+
+/* Loading Spinner */
+.spinner {
+  @apply animate-spin rounded-full border-2 border-gray-600 border-t-primary-500;
+}
+
+/* Tooltip */
+.tooltip {
+  @apply absolute z-50 px-3 py-2 text-sm rounded-lg shadow-xl whitespace-nowrap opacity-0 invisible
+         transition-all duration-200 group-hover:opacity-100 group-hover:visible;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  @apply fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center;
+}
+
+.modal-content {
+  @apply rounded-2xl shadow-2xl max-w-lg w-full mx-4 animate-scale-in;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+/* Stats Card */
+.stats-card {
+  @apply rounded-2xl p-6 card-hover;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+/* Chart Container */
+.chart-container {
+  @apply rounded-2xl p-6;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+/* Barcode Scanner Styles */
+#barcode-reader {
+  width: 100% !important;
+  border: none !important;
+}
+
+#barcode-reader video {
+  width: 100% !important;
+  border-radius: 8px;
+}
+
+#barcode-reader__scan_region {
+  min-height: 300px;
+}
+
+#barcode-reader__dashboard_section_csr button {
+  @apply px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 transition-colors;
+}
+
+#barcode-reader__dashboard_section_csr {
+  padding: 10px !important;
+}
+
+#barcode-reader__dashboard_section_swaplink {
+  @apply text-primary-400 hover:text-primary-300;
+}
+
+#barcode-reader__header_message {
+  @apply hidden;
+}
+
+#barcode-reader img[alt="Info icon"] {
+  display: none !important;
+}
+
+#barcode-reader__filescan_input {
+  @apply hidden;
+}
+
+/* ===== ANIMACIONES ESPECIALES ===== */
+
+/* Animación de brillo shimmer para texto */
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+  background-size: 200% 100%;
+}
+
+/* Animación de rotación lenta para borde */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+/* Borde con gradiente cónico giratorio */
+@keyframes border-spin {
+  0% {
+    --angle: 0deg;
+  }
+  100% {
+    --angle: 360deg;
+  }
+}
+
+/* Efecto de pulso dorado */
+@keyframes golden-pulse {
+  0%, 100% {
+    box-shadow: 0 0 5px #ff6b35, 0 0 10px #ffd700, 0 0 15px #ff8c00;
+  }
+  50% {
+    box-shadow: 0 0 10px #ff6b35, 0 0 20px #ffd700, 0 0 30px #ff8c00;
+  }
+}
+
+.animate-golden-pulse {
+  animation: golden-pulse 2s ease-in-out infinite;
+}
+
+/* Texto con gradiente animado */
+.text-gradient-animated {
+  background: linear-gradient(
+    90deg,
+    #ff6b35 0%,
+    #f7c31c 25%,
+    #ffd700 50%,
+    #ff8c00 75%,
+    #ff6b35 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2s ease-in-out infinite;
+}
